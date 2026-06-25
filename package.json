@@ -1,0 +1,14 @@
+{
+  "name": "raw-live-map",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RawCat thin map app served through a Render-friendly Node proxy.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

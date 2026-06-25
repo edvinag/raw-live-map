@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: raw-live-map
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: BOAT_DATA_URL
+        sync: false
+      - key: AUTO_ROUTE_URL
+        sync: false
+      - key: MAPBOX_ACCESS_TOKEN
+        sync: false
+      - key: STYLE_URL
+        sync: false
