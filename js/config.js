@@ -51,3 +51,4 @@ function setStoredDouble(key, value) {
 let autoRoute = getStoredBoolean('autoRoute', true);
 let followBoat = getStoredBoolean('followBoat', false);
 let followHeading = getStoredBoolean('followHeading', false);
+let dangerAhead = getStoredBoolean('dangerAhead', false);

@@ -39,3 +39,54 @@ html, body {
 .mapboxgl-ctrl-group button.active {
     background-color: rgba(0, 0, 0, 0.1);
 }
+
+.danger-control {
+    background: #ffffff;
+    border-radius: 4px;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+    color: #1f2933;
+    font: 12px/1.2 Arial, sans-serif;
+    min-width: 118px;
+    padding: 7px 9px;
+}
+
+.danger-control__label {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    font-weight: 700;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.danger-control__label input {
+    margin: 0;
+}
+
+.danger-control__status {
+    display: block;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.danger-control[data-state='danger'] .danger-control__status,
+.danger-popup strong {
+    color: #b00020;
+}
+
+.danger-control[data-state='ok'] .danger-control__status {
+    color: #1f7a3f;
+}
+
+.danger-control[data-state='waiting'] .danger-control__status,
+.danger-control[data-state='checking'] .danger-control__status {
+    color: #7a5a00;
+}
+
+.danger-control[data-state='error'] .danger-control__status {
+    color: #b00020;
+}
+
+.danger-popup {
+    font: 12px/1.4 Arial, sans-serif;
+}

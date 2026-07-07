@@ -84,6 +84,14 @@ async function fetchAutoRoute(start, end) {
     }
 };
 
+async function fetchDangerAhead(payload) {
+    return fetchJson('/api/danger-ahead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    });
+}
+
 function isPhone(){
     return isIphone();
 }

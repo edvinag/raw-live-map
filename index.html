@@ -24,6 +24,7 @@
         <script src='./js/utils.js'></script>
         <script src='./js/boat.js'></script>
         <script src='./js/route.js'></script>
+        <script src='./js/danger.js'></script>
         <script src='./js/popup.js'></script>
 
         <script>
@@ -64,6 +65,9 @@
                     route.drawRoute();
 
                     createPopup(map, route);
+
+                    const danger = window.initializeDangerAhead(map);
+                    map.addControl(danger.control, 'top-left');
 
                     map.doubleClickZoom.disable();
 

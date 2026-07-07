@@ -234,6 +234,19 @@ async function handleApi(req, res, requestUrl) {
         return true;
     }
 
+    if (method === 'POST' && pathname === '/api/danger-ahead') {
+        try {
+            const body = await readJsonBody(req);
+            await proxyJson(res, 'MARINE_ROUTE_API_URL', 'api/danger-ahead', {
+                method: 'POST',
+                body
+            });
+        } catch (error) {
+            sendJson(res, 400, { error: error.message });
+        }
+        return true;
+    }
+
     if (pathname.startsWith('/api/')) {
         sendJson(res, 404, { error: 'Not found' });
         return true;

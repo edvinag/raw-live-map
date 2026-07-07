@@ -160,6 +160,7 @@
 
                 const loc = data?.data?.gps?.location;
                 const course = data?.data?.gps?.course;
+                const courseValue = course === null || course === undefined || course === '' ? NaN : Number(course);
                 const refloc = data?.settings?.controller?.reflocation;
                 const darkMode = Boolean(data?.settings?.rudder?.darkMode);
 
@@ -171,12 +172,19 @@
 
                 lastPosition = { lng: boatLngLat[0], lat: boatLngLat[1] };
                 window.boatPosition = { longitude: boatLngLat[0], latitude: boatLngLat[1] };
+                window.boatCourse = Number.isFinite(courseValue) ? courseValue : null;
+                window.dispatchEvent(new CustomEvent('boat:update', {
+                    detail: {
+                        position: { lon: boatLngLat[0], lat: boatLngLat[1] },
+                        headingDegrees: window.boatCourse
+                    }
+                }));
 
                 const refLngLat = (Number.isFinite(refloc?.longitude) && Number.isFinite(refloc?.latitude))
                     ? [refloc.longitude, refloc.latitude]
                     : null;
 
-                if (Number.isFinite(course)) lastCourse = course;
+                if (Number.isFinite(courseValue)) lastCourse = courseValue;
 
                 const shouldFollowHeading = config.followHeading() && Number.isFinite(lastCourse);
                 const shouldFollowCenter = config.followBoat() || shouldFollowHeading;
