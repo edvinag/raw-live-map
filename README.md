@@ -24,7 +24,7 @@ npm start
 
 The app listens on `http://localhost:3000` unless `PORT` is set.
 
-The Danger API checkbox asks `/api/danger-ahead` for hazard geometry and draws only the returned `hazards`. Area hazards are shown as outline lines, point hazards are shown as points, and the API's `dangerArea` polygon is not rendered.
+The Danger API checkbox asks `/api/danger-ahead` for hazard geometry and draws the returned `hazards`. Area hazards are shown as outline lines and point hazards are shown as points. The expandable settings panel lets users adjust danger API parameters and optionally show the API's `dangerArea` polygon.
 
 ## Environment Variables
 

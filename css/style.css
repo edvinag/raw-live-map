@@ -46,7 +46,8 @@ html, body {
     box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
     color: #1f2933;
     font: 12px/1.2 Arial, sans-serif;
-    min-width: 118px;
+    max-width: calc(100vw - 20px);
+    min-width: 210px;
     padding: 7px 9px;
 }
 
@@ -67,6 +68,46 @@ html, body {
     display: block;
     font-size: 11px;
     margin-top: 4px;
+}
+
+.danger-control__settings {
+    border-top: 1px solid #d8dee4;
+    margin-top: 7px;
+    padding-top: 6px;
+}
+
+.danger-control__settings summary {
+    cursor: pointer;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.danger-control__row {
+    align-items: center;
+    display: grid;
+    gap: 8px;
+    grid-template-columns: 80px minmax(84px, 1fr);
+    margin-top: 6px;
+}
+
+.danger-control__checkbox-row {
+    display: flex;
+    gap: 6px;
+}
+
+.danger-control__row input {
+    border: 1px solid #c7d0d9;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font: inherit;
+    min-width: 0;
+    padding: 3px 5px;
+    width: 100%;
+}
+
+.danger-control__checkbox-row input,
+.danger-control__label input {
+    width: auto;
 }
 
 .danger-control[data-state='danger'] .danger-control__status,
