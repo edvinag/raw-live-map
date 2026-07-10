@@ -9,10 +9,10 @@
     };
 
     const DEFAULT_DANGER_SETTINGS = {
-        lookAheadMeters: 500,
-        heartWidthMeters: 260,
-        heartLobeBackMeters: 100,
-        boatDraftMeters: 1.5,
+        lookAheadMeters: 150,
+        heartWidthMeters: 100,
+        heartLobeBackMeters: 0,
+        boatDraftMeters: 4,
         dataset: '',
         zoom: 13
     };
